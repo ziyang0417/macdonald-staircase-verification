@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the five exact calculations in Appendix B of Mac_V6.2, in manuscript order."""
+"""Run the five exact calculations in Appendix B, in manuscript order."""
 from pathlib import Path
 import subprocess
 import sys

@@ -28,14 +28,18 @@
 \numberwithin{equation}{section}
 \setlength{\emergencystretch}{2em}
 \raggedbottom
-\hypersetup{pdftitle={Mac V6.2 verification notes}}
+\hypersetup{pdftitle={Verification notes for Alternating pair product formulas for staircase Macdonald polynomials}}
 \title[Verification notes]{Verification notes for\\
-\textit{Polynomial pair kernels for staircase Macdonald polynomials}}
+\textit{Alternating pair product formulas for staircase Macdonald polynomials}}
 \date{}
 \begin{document}
 \maketitle
-\noindent The equation numbers refer to Mac\_V6.2.
-Run \texttt{python3 verify.py} with Python 3.10 or later and SymPy~1.14.
+\noindent The equation numbers refer to the manuscript. The five
+calculations appear in the order of Appendix~B. Run
+\texttt{python3 verify.py} with Python 3.10 or later and SymPy~1.14.
+The scripts and these notes are available in the
+\href{https://github.com/ziyang0417/macdonald-staircase-verification}
+{\texttt{macdonald-staircase-verification}} repository.
 
 For $H$ symmetric put $D_H=\Delta_N H$. The alternant formula for
 $s_\lambda$ and (2.1) give
@@ -55,7 +59,8 @@ the indicated specializations.
 For $0\le b\le j\le m$, the interlacing partition
 $(m+j-b,b)$ contributes
 $W_{jb}(xy)^b p_{m+j-2b}(x,y)$ to
-$[z^{2m-j}]P_{(2m,m,0)}(x,y,z)$, where, with $Z=q^m$,
+$[z^{2m-j}]P_{(2m,m,0)}(x,y,z)$. Take $Z=q^m$ and use the
+functions $a_j$ and $\eta$ from (5.1). The weight is
 \[
  W_{jb}=a_{j-b}(Z)a_b(Z)\prod_{h=0}^{b-1}
  \frac{(1-t^2Zq^{j-2b+h})(1-tZ^2q^{1-b+h})}
@@ -66,13 +71,16 @@ $1,\ldots,b$ and $m+1,\ldots,m+j-b$. Their leg-zero factors
 give the two $a$-factors and the first row of the first block gives the product.
 Substituting these rows in (5.3) and dividing in
 $\QQ(q,t,Z)[[u,v]]$ gives the three Pieri coefficients
-$(0,\alpha(\theta-1),\theta H)$ in (A.3).
- Here
-$c=a_1(Z)$, $Y=tZ^2$ and $H=\eta(Z)(a_2(Y)-a_2(Z))-c\alpha
-=\alpha-(\theta-1)U$.
+$(0,\alpha(\theta-1),\theta H)$ that give (A.3), where
+\[
+\begin{aligned}
+ c&=a_1(Z),\qquad \theta=\eta(Z/q),\qquad
+ \alpha=\eta(Z)(a_1(tZ^2)-c),\\
+ H&=\eta(Z)(a_2(tZ^2)-a_2(Z))-c\alpha=\alpha-(\theta-1)U.
+\end{aligned}
+\]
 
-For the third row let $e=1+u$ and $h=1+u+u^2$.
-Set $p_j=p_j(u,1)$ and represent
+For the third row, set $p_j=p_j(u,1)$ and represent
 $u^{\max(0,-k)}p_{m+k}$ as $A_k p_m+B_k u p_{m-1}$.
 Starting with $(A_0,B_0)=(1,0)$ and $(A_{-1},B_{-1})=(0,1)$,
 two-variable Pieri gives these pairs for $-3\le k\le3$.
@@ -83,11 +91,15 @@ For $j=0,1,2,3$, the numerator pair at $v^j$ is
 Divide this series by $p_m(v,1)p_m(uv,1)$, whose constant term is $1$.
 If the pair at $v^3$ in the quotient is $(T_0,T_1)$, put
 $a=[u]T_0$ and $b=T_1(0)/\alpha$. The script checks the two full
-polynomial identities $T_0=aue$ and $T_1=\alpha(bh+Eu)$ over $\QQ(q,t,Z)$
+polynomial identities $T_0=au(1+u)$ and
+$T_1=\alpha(b(1+u+u^2)+Eu)$ over $\QQ(q,t,Z)$
 using the product for $E$ in (A.5).
-Since $p_mR_1=\alpha u p_{m-1}$, these identities give
-(5.15), used in both (5.16)
-and the positive odd-height exclusion.
+Since $p_mR_1=\alpha u p_{m-1}$, these identities give (5.15).
+The script also checks the coefficient minor in (5.16) by expanding
+$p_{m-1}/p_m$ through degree two in $u$. Multiplication by $E$ gives
+the determinant in (5.16). Its monic numerator is the product
+displayed before (A.17), up to a nonzero scalar. The six factors
+retained in $B(q,t,Z)$ are exactly those in (A.17).
 
 \par\smallskip\noindent \texttt{check\_rankfour.py}.
 Put $\nu=(2m,m,0)$, $Z=q^m$, $c=a_1(Z)$, and
@@ -114,27 +126,31 @@ Put $L_3=1-d+d^2$. By (5.9),
 \] Modulo $\rho$, the Schur
 residual in (A.8) is
 $(1-d)^2L_3(\bar\alpha b(1+d)-(1+d^2)\bar Q)$.
-Substitution of $b,d$ gives the displayed scalar in that equation.
+Substitution of $b,d$ gives the displayed scalar in (A.8), hence (5.17).
 Here $D+1=2/(1-d)$ and $C_3(d)=(1-d)L_3$ are nonzero.
-For the last normalization put $L=D^2+3$ and $B=r+2D$. The rank-three
-relations give $\bar U=B^2/L$ and $\bar V=-DB/L$, so that
+For the last normalization put $L=D^2+3$. The rank-three
+relations give $\bar U=(r+2D)^2/L$ and $\bar V=-D(r+2D)/L$, so that
 \[
  \overline{\mathcal F}=-\frac{3\bar U}{L}
- \bigl(\bar\alpha DB+(D^2+1)\bar Q\bigr)
+ \bigl(\bar\alpha D(r+2D)+(D^2+1)\bar Q\bigr).
 \]
-by the three coordinates in (A.9).
+The three coordinates in (A.9) give this expression for
+the scalar obstruction in (5.18).
 
 \par\smallskip\noindent\texttt{check\_quadratic.py}.
 For $K=x^2-Axy+By^2$, $\nu_0=(3,3,2,1,1)$ and $\nu_1=(3,2,2,2,1)$ put
 $D_i=[s_{\nu_i}](M_1^{(5)}-E_{\delta_5}^{(5)})\G_5(K)/(q-1)$,
-$\ell=t+1$, $a=1-qt^2$, $b=\ell(q-t)$, $U=q^2t^3-1$,
-$S=\ell(q-1)(qt^2+1)$ and $Q=B^2+1$. The boundary equations give
+$a=1-qt^2$ and $b=(t+1)(q-t)$. Set
+$X=(B+1)^2/(B^2+1)$ and
+$\tau=(q-1)(t+1)(qt^2+1)/(q^2t^3-1)$. The boundary equations
+(A.11) give
 \[
- \begin{gathered}
- X=(B+1)^2/Q,\qquad V=A(B+1)/Q=S/U-X,\qquad
- Y=A^2/Q=-V-b(3-X)/(2a),\\
- E(X)=\bigl(2aS(S-UX)+bU^2X(3-X)\bigr)/\ell=0 .
- \end{gathered}
+\begin{gathered}
+ \frac{A(B+1)}{B^2+1}=\tau-X,\qquad
+ \frac{A^2}{B^2+1}=X-\tau-\frac{b(3-X)}{2a},\\
+ \mathscr E(X)=\frac{(q^2t^3-1)^2}{t+1}
+   \bigl(2a\tau(\tau-X)+bX(3-X)\bigr)=0 .
+\end{gathered}
 \]
 Write $h_\lambda=[s_\lambda]\G_5(K)$. For $A=0$ the alternating numerator
 is $C_5(B)\Delta_5(x_1^2,\ldots,x_5^2)$. For $A=-B-1$ the factor
@@ -147,34 +163,47 @@ is fixed by transposing two indices outside its one possible distinguished
 pair. Its alternation vanishes.
 
 Set $L_{\delta_5}=B^2-B+1$, $L_\lambda=A(A+B+1)$ for $\lambda\ne\delta_5$,
-and $T=(B-1)^2(B^2-B+1)Q^3\ne0$. Exact division gives
+and $T=(B-1)^2(B^2-B+1)(B^2+1)^3\ne0$. Exact division gives
 $h_\lambda/((B-1)^2 L_\lambda)$ in the basis
 $A^jB^k(B+1)^{6-j-2k}$, $j+2k\le6$. Comparing successively the
 coefficients of $B^k$ at each $A^j$ gives the expansion. After division
-by $Q^3$ each monomial becomes
-$Y^{\lfloor j/2\rfloor}V^{j\bmod2}((X-1)/2)^k
-X^{3-\lceil j/2\rceil-k}$.
+by $(B^2+1)^3$ each monomial becomes
+\[
+ \left(\frac{A^2}{B^2+1}\right)^{\lfloor j/2\rfloor}
+ \left(\frac{A(B+1)}{B^2+1}\right)^{j\bmod 2}
+ \left(\frac{X-1}{2}\right)^k X^{3-\lceil j/2\rceil-k}.
+\]
 The first boundary gives $L_\lambda/(B^2-B+1)=-b/a$ for every lower
 row, and the ratio for the top row is $1$. Multiplying these rows by the
 entries of $(M_1^{(5)}-E_{\delta_5}^{(5)})/(q-1)$ gives the two cubics
 \[
  \begin{gathered}
- G_i(X)=\frac{8a^2U}{b}\frac{D_i}{T}\in\QQ[q,t][X],\qquad
- Y_i=\operatorname{prim}\bigl(\Res_X(E,G_i)/J\bigr),\\
- J=q^2(q-t)(t-1)(qt^2-1)(qt^3-1)^2U^2.
+ G_i(X)=\frac{8a^2(q^2t^3-1)}{b}\frac{D_i}{T}\in\QQ[q,t][X],
+ \qquad Y_i=\operatorname{prim}\bigl(\Res_X(\mathscr E,G_i)/J\bigr),\\
+ J=q^2(q-t)(t-1)(qt^2-1)(qt^3-1)^2(q^2t^3-1)^2.
  \end{gathered}
 \]
 Here the first identity uses the boundary equations. Polynomial divisibility
 by $J$ is checked before restriction. On $(t-1)(qt^3-1)\ne0$, all
 factors of $J$ are units. The primitive part clears rational denominators
 and divides by the positive gcd of the integer coefficients.
-At $t=1$, $X=4$, the first normalized residual $D_0/T$ equals $-9(q^3-1)$.
+The reduction $\rho$ from (A.10) preserves the total degrees $(36,37)$
+and gives $\gcd(\rho Y_0,\rho Y_1)=1$, as in (A.12).
+At $t=1$ and $X=4$, the first normalized residual $D_0/T$ equals
+$-9(q^3-1)$ as used in (A.13). The example following Corollary~1.2 has
+$B=d$ and $(1+d)^2=4(1+d^2)$, so it lies on this branch.
+On $qt^3=1$, the script verifies $\tau=(t+1)^2/t$,
+$b=-a\tau(\tau-2)$, and the endpoint factorization used in (A.14).
+The latter follows from
+\[
+ (t+1)^2(B^2+1)-(t^2+1)(B+1)^2=2(B-t)(Bt-1).
+\]
 
 \par\smallskip\noindent \texttt{check\_cubic.py}.
 For $m=2$ put $h=(t-q)/(qt-1)$, $L=D^2+3$,
 $b=A-(h+2)D$ and $e=b^2+2Db+\alpha L$. With
 $K_{\rm raw}=(D+1)x^3+(A+h)x^2y+(A-h)xy^2+(D-1)y^3$,
-let $R_4$ be the Schur coefficient in (A.14)
+let $R_4$ be the Schur coefficient in (A.15)
 before imposing $e=0$. Extracting the coefficient at $(8,5,4,1)$
 and taking the remainder in $A$ defines the linear form $\ell$ by
 \[
@@ -186,8 +215,8 @@ The first division is exact in the polynomial ring with $h$
 indeterminate, and $e$ is monic in $A$. After substituting $h$ and
 $\alpha$ from (5.8) at $m=2$, the coefficients
 $r,s,c$ have denominators dividing $(qt-1)^3(q^3t^2-1)$.
-With $U,V,\mathcal F$ from (5.14), (5.18)
-at $m=2$, put $B_0=qt^2-1$ and
+Use $U,V$ from Proposition~5.2 and $\mathcal F$ from (5.18) at $m=2$.
+Put $B_0=qt^2-1$ and
 $\mathcal D=2(q-1)^2(qt-1)^4(qt+1)^2(q^3t^2-1)^3$.
 The following identities in $\QQ(q,t)$ define the two obstruction polynomials
 and give $H_0,\mathcal N\in\ZZ[q,t]$ by exact cancellation.
@@ -200,9 +229,11 @@ and give $H_0,\mathcal N\in\ZZ[q,t]$ by exact cancellation.
    \ell\bigl(3V(U+(h+2)V),3V^2,U-V^2\bigr).
  \end{aligned}
 \]
-On the cubic chart the two left-hand prefactors are units.
+On the cubic branch, the two left-hand prefactors are units.
 The right-hand sides restrict by regularity of $U$, $\mathcal F$ and $\ell$,
 including on $q^5t^3=1$ or $qt=-1$.
+The reduction $\rho$ from (A.10) preserves the total degrees $(17,32)$
+and gives $\gcd(\rho H_0,\rho\mathcal N)=1$, as in (A.16).
 
 \par\smallskip\noindent\texttt{check\_height.py}.
 With $q,t,Z$ independent, let $H$ be the monic numerator of
@@ -210,7 +241,7 @@ $\mathcal F$ in lowest terms (lexicographic order $q,t,Z$).
 The denominator of $\mathcal F$, up to a scalar, is
 $(q-1)^5(q+1)^2(q-tZ)^5(q+tZ)^2(q-t^2Z^2)^3(q-t^3Z^3)$.
 Each factor remains a nonzero polynomial after $Z=q^m$.
-Write
+With $B(q,t,Z)$ as in (A.17), write
 \[
  \begin{gathered}
  B=(t-q^2)(t-q^3)(qt-1)(q^2t-1)(Zt^2-q^2)(Zt^2-q^3),\\
@@ -222,13 +253,13 @@ Exact arithmetic gives $\deg R=120$ and $\operatorname{ord}_{Z=0}R=40$.
 The integer $R(16)$ is nonzero, and the primitive part of $Z^{-40}R(64Z)$
 reduces to $1$ in $\mathbb F_2[Z]$. For $m\ge6$ its value at the integer
 $Z=2^{m-6}$ is odd. Thus $R(2^m)=0$ with $m\ge3$ forces $m=3$ or $5$.
-The two monic gcds over $\mathbb Q(q)[t]$ are
+The two monic gcds over $\mathbb Q(q)[t]$ in (A.18) are
 \[
  \gcd\bigl(B(q,t,q^m),H(q,t,q^m)\bigr)
  =\begin{cases}(t-1)(t-q^{-1}),&m=3,\\ t-q^{-2},&m=5.\end{cases}
 \]
 
-Put $\rho F=F(w,1-w)\bmod 11$.
+For the checks in (A.12) and (A.16), put $\rho F=F(w,1-w)\bmod 11$.
 The coefficient lists below are in ascending powers of $w$.
 The last column is the total degree of the input in $q,t$.
 \[
@@ -243,5 +274,5 @@ The last column is the total degree of the input in $q,t$.
 Each coefficient list retains the full total degree. In the ordinary
 Euclidean algorithm with the higher-degree polynomial first, the last
 nonzero remainders for the two pairs are $1$ and $8$ in $\mathbb F_{11}$.
-Thus both pairs satisfy (6.3).
+Thus both pairs satisfy (A.10).
 \end{document}

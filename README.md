@@ -1,21 +1,31 @@
-# Exact verification for Mac_V6.2
+# macdonald-staircase-verification
 
-Use Python 3.10 or later and SymPy 1.14. From this directory, run
+This repository accompanies Ziyang Jiang and Naihuan Jing's manuscript
+*Alternating pair product formulas for staircase Macdonald polynomials*.
+The five scripts reproduce the exact calculations listed in Appendix B.
+[Verification notes](verification-notes.pdf) give the coefficient extractions,
+normalizations, and elimination identities with the equation numbers used in
+the manuscript.
+
+## Run the verification
+
+Use Python 3.10 or later and SymPy 1.14. From the repository root, run
 
 ```sh
 python3 -m pip install -r requirements.txt
 python3 verify.py
 ```
 
-Each checker also runs independently and returns a nonzero exit status
-if an identity fails. Appendix B lists the corresponding formulas in the
-article. The accompanying `verification-notes.pdf` gives the coefficient
-extractions, normalizations, and elimination identities.
+The runner executes the checks in Appendix B order and prints
+`All 5 exact checks passed.` on success. Each checker also runs independently
+and exits with a nonzero status if an identity fails.
 
-| Script | Calculation |
-|---|---|
-| `check_boundary_rows.py` | The second and third rank-three branching rows, the factored third-row coefficient, and the six candidate factors in the determinant numerator. |
-| `check_rankfour.py` | The rank-four Schur coefficients of the target and kernel, and the scalar obstruction they imply. |
-| `check_quadratic.py` | The common factor in the rank-five Schur coefficients, the two residual cubics and their elimination, the residual at $t=1$, and the kernel endpoints at $qt^3=1$. |
-| `check_cubic.py` | The rank-four Schur residual and the polynomial obstructions for cubic kernels. |
-| `check_height.py` | The higher-height resultant at $q=2$, its parity after scaling, and the common factors at the two remaining heights. |
+| Script | Calculation | Manuscript equations |
+|---|---|---|
+| `check_boundary_rows.py` | Second and third rank-three branching rows, the third-row coefficient minor, and six factors of the determinant numerator. | (5.13), (5.15)–(5.16), (A.3), (A.5), (A.17) |
+| `check_rankfour.py` | Target and kernel coefficients in rank four, and the resulting scalar obstruction. | (5.17)–(5.18), (A.7)–(A.9) |
+| `check_quadratic.py` | Two rank-five Schur residuals and their elimination, the residual at $t=1$, and the endpoint factorization at $qt^3=1$. | (A.10)–(A.14) |
+| `check_cubic.py` | The rank-four Schur residual and the two polynomial obstructions for cubic kernels. | (A.10), (A.15)–(A.16) |
+| `check_height.py` | The resultant at $q=2$, its parity after scaling, and the two polynomial gcds at $m=3,5$. | (A.17)–(A.18) |
+
+The LaTeX source for the notes is [`verification-notes.tex`](verification-notes.tex).
