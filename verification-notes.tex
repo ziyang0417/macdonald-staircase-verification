@@ -2,47 +2,44 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage[margin=26mm]{geometry}
-\usepackage{amsmath,amssymb,mathtools,mathrsfs,booktabs,array,longtable}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,booktabs}
 \usepackage[expansion=false]{microtype}
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@settitle}{\uppercasenonmath\@title}{\Large}{}
+  {\PackageWarningNoLine{macdonald}{Could not format the title}}
+\patchcmd{\maketitle}{\thispagestyle{firstpage}}{\thispagestyle{plain}}{}
+  {\PackageWarningNoLine{macdonald}{Could not change the first-page style}}
+\makeatother
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
-\newtheorem{theorem}{Theorem}[section]
-\newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{corollary}[theorem]{Corollary}
-\theoremstyle{definition}
-\newtheorem{definition}[theorem]{Definition}
-\newtheorem{example}[theorem]{Example}
-\theoremstyle{remark}
-\newtheorem{remark}[theorem]{Remark}
+\AtBeginDocument{\pagestyle{plain}}
 \newcommand{\Alt}{\operatorname{Alt}}
-\newcommand{\Sym}{\operatorname{Sym}}
 \newcommand{\G}{\mathcal G}
 \newcommand{\QQ}{\mathbb Q}
 \newcommand{\ZZ}{\mathbb Z}
-\newcommand{\CC}{\mathbb C}
 \newcommand{\Res}{\operatorname{Res}}
-\newcommand{\prem}{\operatorname{prem}}
-\newcommand{\sgn}{\operatorname{sgn}}
-\newcommand{\Disc}{\mathcal D}
-\DeclareMathOperator{\Frac}{Frac}
-\numberwithin{equation}{section}
+\newcommand{\checker}[1]{\par\smallskip\noindent
+  \href{https://github.com/ziyang0417/macdonald-staircase-verification/blob/main/#1.py}
+  {\texttt{\detokenize{#1.py}}}.\enspace\ignorespaces}
 \setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
 \raggedbottom
 \hypersetup{pdftitle={Verification notes for Alternating pair product formulas for staircase Macdonald polynomials}}
 \title[Verification notes]{Verification notes for\\
-\textit{Alternating pair product formulas for staircase Macdonald polynomials}}
+\textit{Alternating pair product formulas\\
+for staircase Macdonald polynomials}}
 \date{}
 \begin{document}
 \maketitle
-\noindent The equation numbers refer to the manuscript. The five
-calculations appear in the order of Appendix~B. Run
-\texttt{python3 verify.py} with Python 3.10 or later and SymPy~1.14.
-The scripts and these notes are available in the
+\noindent The five calculations follow Appendix~B. Equation numbers refer to
+the manuscript. Run \texttt{python3 verify.py} in the
 \href{https://github.com/ziyang0417/macdonald-staircase-verification}
-{\texttt{macdonald-staircase-verification}} repository.
+{\texttt{macdonald-staircase-verification}} repository with Python 3.10
+or later and SymPy~1.14.
 
-For $H$ symmetric put $D_H=\Delta_N H$. The alternant formula for
-$s_\lambda$ and (2.1) give
+For a symmetric polynomial $H$ put $D_H=\Delta_N H$. The alternant
+formula for $s_\lambda$ and the definition of $M_1^{(N)}$ in Section~2 give
 \[
 \begin{aligned}
  [s_\lambda]H&=[X^{\lambda+\delta_N}]D_H,\\
@@ -55,12 +52,12 @@ In particular $D_{\G_N(K)}=\Alt_N\prod_{i<j}K(x_i,x_j)$.
 We first extract the coefficients with formal parameters and then make
 the indicated specializations.
 
-\par\smallskip\noindent \texttt{check\_boundary\_rows.py}.
+\checker{check_boundary_rows}
 For $0\le b\le j\le m$, the interlacing partition
 $(m+j-b,b)$ contributes
 $W_{jb}(xy)^b p_{m+j-2b}(x,y)$ to
 $[z^{2m-j}]P_{(2m,m,0)}(x,y,z)$. Take $Z=q^m$ and use the
-functions $a_j$ and $\eta$ from (5.1). The weight is
+functions $a_j$ and $\eta$ from (A.1). The weight is
 \[
  W_{jb}=a_{j-b}(Z)a_b(Z)\prod_{h=0}^{b-1}
  \frac{(1-t^2Zq^{j-2b+h})(1-tZ^2q^{1-b+h})}
@@ -69,9 +66,12 @@ functions $a_j$ and $\eta$ from (5.1). The weight is
 In the horizontal-strip branching rule the columns outside the strip are
 $1,\ldots,b$ and $m+1,\ldots,m+j-b$. Their leg-zero factors
 give the two $a$-factors and the first row of the first block gives the product.
-Substituting these rows in (5.3) and dividing in
-$\QQ(q,t,Z)[[u,v]]$ gives the three Pieri coefficients
-$(0,\alpha(\theta-1),\theta H)$ that give (A.3), where
+
+Write $p_k=p_k(u,1)$ and $R_j=[v^j]\mathcal R$ as in Appendix~A.1.
+For $m\ge2$, substitution in the definition of $\mathcal R$ following
+(A.2) gives the coefficients $(0,\alpha(\theta-1),\theta H)$ of $p_mR_2$
+in the ordered basis $(p_{m+2},u p_m,u^2p_{m-2})$. This gives
+(A.18) and hence (A.13), where
 \[
 \begin{aligned}
  c&=a_1(Z),\qquad \theta=\eta(Z/q),\qquad
@@ -80,70 +80,70 @@ $(0,\alpha(\theta-1),\theta H)$ that give (A.3), where
 \end{aligned}
 \]
 
-For the third row, set $p_j=p_j(u,1)$ and represent
+For the third row let $m\ge3$. Use the Pieri recurrence to express
 $u^{\max(0,-k)}p_{m+k}$ as $A_k p_m+B_k u p_{m-1}$.
 Starting with $(A_0,B_0)=(1,0)$ and $(A_{-1},B_{-1})=(0,1)$,
-two-variable Pieri gives these pairs for $-3\le k\le3$.
+apply (A.2) in both directions for $-3\le k\le3$.
 For $j=0,1,2,3$, the numerator pair at $v^j$ is
 \[
  \sum_{b=0}^{j} W_{jb}u^{\min(b,j-b)}(A_{j-2b},B_{j-2b}).
 \]
 Divide this series by $p_m(v,1)p_m(uv,1)$, whose constant term is $1$.
-If the pair at $v^3$ in the quotient is $(T_0,T_1)$, put
-$a=[u]T_0$ and $b=T_1(0)/\alpha$. The script checks the two full
-polynomial identities $T_0=au(1+u)$ and
-$T_1=\alpha(b(1+u+u^2)+Eu)$ over $\QQ(q,t,Z)$
-using the product for $E$ in (A.5).
-Since $p_mR_1=\alpha u p_{m-1}$, these identities give (5.15).
-The script also checks the coefficient minor in (5.16) by expanding
-$p_{m-1}/p_m$ through degree two in $u$. Multiplication by $E$ gives
-the determinant in (5.16). Its monic numerator is the product
-displayed before (A.17), up to a nonzero scalar. The six factors
-retained in $B(q,t,Z)$ are exactly those in (A.17).
-
-\par\smallskip\noindent \texttt{check\_rankfour.py}.
-Put $\nu=(2m,m,0)$, $Z=q^m$, $c=a_1(Z)$, and
-$E(H)=[s_{(2m,m,1)}]H$ in three variables.
-In the branching row $[z^{3m-1}]P_{m\delta_4}$ the three
-interlacing partitions are $\nu+e_j$ for the three unit vectors $e_j$, with weights
-$\psi_j=a_1(t^{j-1}Z^j)\prod_{i=1}^{j-1}\eta(t^{i-1}Z^i)$.
-The Schur extractions give
-$E((x_1+x_2+x_3)P_\nu)=c^2+\alpha$ and
-$\sum_j\psi_j E(P_{\nu+e_j})=c^3+(2c+1)\alpha+Q$,
-with $Q$ as in (A.7).
-
-For the kernel write $r=[u]g$, $b=-(r+2D)/(D+1)$ and
-$d=(D-1)/(D+1)$. Its two coefficients adjacent to the endpoints
-are $\bar c+d+b$ and $1+d\bar c+b$. After the top row is replaced
-using $\G_3(K)=C_3(d)\bar P_\nu$, insertion of $z$ in the four
-positions and extraction at exponent $(2m+2,m+1,1)$ after
-multiplication by $\Delta_3$ use only these coefficients and
-the endpoints $1,d$. For $m=1$ the two adjacent coefficients coincide.
-Put $L_3=1-d+d^2$. By (5.9),
+If the pair at $v^3$ in the quotient is $(L_0,L_1)$, put
+$a=[u]L_0$ and $b=L_1(0)/\alpha$. With $E$ as in (A.19), the script
+verifies the identities in $\QQ(q,t,Z)[u]$
 \[
- \rho=b^2+(1+d)b+\bar\alpha L_3
- =\frac{r(r+2D)+\bar\alpha(D^2+3)}{(D+1)^2}=0.
-\] Modulo $\rho$, the Schur
-residual in (A.8) is
+ L_0=au(1+u),\qquad L_1=\alpha\bigl(b(1+u+u^2)+Eu\bigr).
+\]
+Since $p_mR_1=\alpha u p_{m-1}$, this proves (A.14).
+Write $p_{m-1}/p_m=1+r u+s u^2+O(u^3)$. With the notation of Proposition~A.2(b), the coefficient minor
+with rows $1,2,3$ is
+\[
+ [f_0,f_1,f_2]=\alpha^2(r^2-r-1-s)
+             =-\alpha^2\theta\eta(Z/q^2).
+\]
+Multiplication by $E$ gives $[f_0,f_1,R_3]$. Its restriction vanishes
+by (A.20), giving (A.15). The script checks its numerator up to a
+nonzero scalar against the product following (A.32), including all
+six factors of $B(q,t,Z)$.
+
+\newpage
+\checker{check_rankfour}
+Let $\nu=(2m,m,0)$, $Z=q^m$, $c=a_1(Z)$ and $E(H)=[s_{(2m,m,1)}]H$.
+In $[z^{3m-1}]P_{m\delta_4}$ the weight of $\nu+e_j$ is
+$\psi_j=a_1(t^{j-1}Z^j)\prod_{i=1}^{j-1}\eta(t^{i-1}Z^i)$.
+For (A.21) the script checks
+\[
+ E((x_1+x_2+x_3)P_\nu)=c^2+\alpha,\qquad
+ \sum_{j=1}^3\psi_j E(P_{\nu+e_j})=c^3+(2c+1)\alpha+Q .
+\]
+For the kernel put $r=r_1=[u]g$, $d=(D-1)/(D+1)$ and
+$b=-(r+2D)/(D+1)$. By (A.10) the coefficients adjacent to the endpoints
+$1,d$ are $\bar c+d+b$ and $1+d\bar c+b$. They coincide for $m=1$.
+Insert $z$ in the four positions and use $\G_3(K)=C_3(d)\bar P_\nu$
+for the top row. Only these four coefficients enter the extraction at
+$(2m+2,m+1,1)$ after multiplication by $\Delta_3$.
+With $L_3=1-d+d^2$ and $L=D^2+3$, (A.8) gives
+\[
+ b^2+(1+d)b+\bar\alpha L_3
+ =\frac{r(r+2D)+\bar\alpha L}{(D+1)^2}=0.
+\]
+Modulo this relation the residual in (A.22) is
 $(1-d)^2L_3(\bar\alpha b(1+d)-(1+d^2)\bar Q)$.
-Substitution of $b,d$ gives the displayed scalar in (A.8), hence (5.17).
-Here $D+1=2/(1-d)$ and $C_3(d)=(1-d)L_3$ are nonzero.
-For the last normalization put $L=D^2+3$. The rank-three
-relations give $\bar U=(r+2D)^2/L$ and $\bar V=-D(r+2D)/L$, so that
+Substituting $b,d$ and cancelling $-\tfrac12(1-d)^3 C_3(d)\ne0$ gives (A.16).
+Using $\bar U=(r+2D)^2/L$ and $\bar V=-D(r+2D)/L$ in (A.23) yields (A.17) via
 \[
  \overline{\mathcal F}=-\frac{3\bar U}{L}
  \bigl(\bar\alpha D(r+2D)+(D^2+1)\bar Q\bigr).
 \]
-The three coordinates in (A.9) give this expression for
-the scalar obstruction in (5.18).
 
-\par\smallskip\noindent\texttt{check\_quadratic.py}.
-For $K=x^2-Axy+By^2$, $\nu_0=(3,3,2,1,1)$ and $\nu_1=(3,2,2,2,1)$ put
-$D_i=[s_{\nu_i}](M_1^{(5)}-E_{\delta_5}^{(5)})\G_5(K)/(q-1)$,
-$a=1-qt^2$ and $b=(t+1)(q-t)$. Set
+\checker{check_quadratic}
+Let $K=x^2-Axy+By^2$, $\nu_0=(3,3,2,1,1)$, $\nu_1=(3,2,2,2,1)$.
+Divide the residuals in (A.24) by $q-1$ to obtain
+$D_i=[s_{\nu_i}](M_1^{(5)}-E_{\delta_5}^{(5)})\G_5(K)/(q-1)$.
+Set $a=1-qt^2$, $b=(t+1)(q-t)$,
 $X=(B+1)^2/(B^2+1)$ and
-$\tau=(q-1)(t+1)(qt^2+1)/(q^2t^3-1)$. The boundary equations
-(A.11) give
+$\tau=(q-1)(t+1)(qt^2+1)/(q^2t^3-1)$. By (A.26),
 \[
 \begin{gathered}
  \frac{A(B+1)}{B^2+1}=\tau-X,\qquad
@@ -152,30 +152,25 @@ $\tau=(q-1)(t+1)(qt^2+1)/(q^2t^3-1)$. The boundary equations
    \bigl(2a\tau(\tau-X)+bX(3-X)\bigr)=0 .
 \end{gathered}
 \]
-Write $h_\lambda=[s_\lambda]\G_5(K)$. For $A=0$ the alternating numerator
-is $C_5(B)\Delta_5(x_1^2,\ldots,x_5^2)$. For $A=-B-1$ the factor
-$\prod_{i<j}(x_i+x_j)$ comes out of the alternant and the remaining
-numerator is $C_5(B)\Delta_5$. Thus both specializations give
-$C_5(B)s_{\delta_5}$ and $A(A+B+1)\mid h_\lambda$ for $\lambda\ne\delta_5$.
-Also $(B-1)^2\mid h_\lambda$ for all $\lambda$. Indeed, writing
-$K=x^2-Axy+y^2+(B-1)y^2$, every term of degree at most one in $B-1$
-is fixed by transposing two indices outside its one possible distinguished
-pair. Its alternation vanishes.
+Write $h_\lambda=[s_\lambda]\G_5(K)$. At $A=0$ and $A=-B-1$
+the alternant gives $\G_5(K)=C_5(B)s_{\delta_5}$. Hence
+$A(A+B+1)\mid h_\lambda$ for $\lambda\ne\delta_5$.
+Also $(B-1)^2\mid h_\lambda$ for every $\lambda$. In the expansion at
+$B=1$, each term of order at most one is fixed by a transposition of two
+indices outside its one possible distinguished pair.
 
-Set $L_{\delta_5}=B^2-B+1$, $L_\lambda=A(A+B+1)$ for $\lambda\ne\delta_5$,
-and $T=(B-1)^2(B^2-B+1)(B^2+1)^3\ne0$. Exact division gives
-$h_\lambda/((B-1)^2 L_\lambda)$ in the basis
-$A^jB^k(B+1)^{6-j-2k}$, $j+2k\le6$. Comparing successively the
-coefficients of $B^k$ at each $A^j$ gives the expansion. After division
-by $(B^2+1)^3$ each monomial becomes
+Put $L_{\delta_5}=B^2-B+1$, $L_\lambda=A(A+B+1)$ otherwise, and
+$T=(B-1)^2(B^2-B+1)(B^2+1)^3$. Expand $h_\lambda/((B-1)^2L_\lambda)$
+in $A^jB^k(B+1)^{6-j-2k}$, $j+2k\le6$, by increasing $k$ at each $j$.
+After division by $(B^2+1)^3$ each term of this basis becomes
 \[
  \left(\frac{A^2}{B^2+1}\right)^{\lfloor j/2\rfloor}
  \left(\frac{A(B+1)}{B^2+1}\right)^{j\bmod 2}
  \left(\frac{X-1}{2}\right)^k X^{3-\lceil j/2\rceil-k}.
 \]
-The first boundary gives $L_\lambda/(B^2-B+1)=-b/a$ for every lower
-row, and the ratio for the top row is $1$. Multiplying these rows by the
-entries of $(M_1^{(5)}-E_{\delta_5}^{(5)})/(q-1)$ gives the two cubics
+By (A.26), $L_\lambda/L_{\delta_5}=-b/a$ on lower rows.
+Applying $(M_1^{(5)}-E_{\delta_5}^{(5)})/(q-1)$ gives the cubics in $X$
+used in the elimination
 \[
  \begin{gathered}
  G_i(X)=\frac{8a^2(q^2t^3-1)}{b}\frac{D_i}{T}\in\QQ[q,t][X],
@@ -183,39 +178,41 @@ entries of $(M_1^{(5)}-E_{\delta_5}^{(5)})/(q-1)$ gives the two cubics
  J=q^2(q-t)(t-1)(qt^2-1)(qt^3-1)^2(q^2t^3-1)^2.
  \end{gathered}
 \]
-Here the first identity uses the boundary equations. Polynomial divisibility
-by $J$ is checked before restriction. On $(t-1)(qt^3-1)\ne0$, all
-factors of $J$ are units. The primitive part clears rational denominators
-and divides by the positive gcd of the integer coefficients.
-The reduction $\rho$ from (A.10) preserves the total degrees $(36,37)$
-and gives $\gcd(\rho Y_0,\rho Y_1)=1$, as in (A.12).
-At $t=1$ and $X=4$, the first normalized residual $D_0/T$ equals
-$-9(q^3-1)$ as used in (A.13). The example following Theorem~1.2 has
-$B=d$ and $(1+d)^2=4(1+d^2)$, so it lies on this branch.
-On $qt^3=1$, the script verifies $\tau=(t+1)^2/t$,
-$b=-a\tau(\tau-2)$, and the endpoint factorization used in (A.14).
-The latter follows from
+The formula for $G_i$ uses (A.26). Division by $J$ is exact before
+restriction. In Case~2 of the proof of Proposition~5.1, the hypothesis and
+(A.11) give $(q-t)(qt^2-1)\ne0$, and (A.26) forces $q^2t^3\ne1$. Thus $J$ is a
+unit when $(t-1)(qt^3-1)\ne0$. The primitive part clears rational denominators
+and removes positive integer content. The reduction $\rho$ of (A.25)
+preserves degrees $(36,37)$ and gives $\gcd(\rho Y_0,\rho Y_1)=1$ in (A.27).
+
+At $t=1$, $X=4$, the script checks $D_0/T=-9(q^3-1)$ as used before (A.28).
+On $qt^3=1$ it checks $\tau=(t+1)^2/t$, $b=-a\tau(\tau-2)$ and
+the endpoint identity for (A.29),
 \[
  (t+1)^2(B^2+1)-(t^2+1)(B+1)^2=2(B-t)(Bt-1).
 \]
 
-\par\smallskip\noindent \texttt{check\_cubic.py}.
+\newpage
+\checker{check_cubic}
 For $m=2$ put $h=(t-q)/(qt-1)$, $L=D^2+3$,
-$b=A-(h+2)D$ and $e=b^2+2Db+\alpha L$. With
+$b=A-(h+2)D$ and $e=b^2+2Db+\alpha L$. By (A.8), $e|_C=0$ since
+$b=-(r_1+2D)$ on $C$. With
 $K_{\rm raw}=(D+1)x^3+(A+h)x^2y+(A-h)xy^2+(D-1)y^3$,
-let $R_4$ be the Schur coefficient in (A.15)
+let $R_4$ be the Schur coefficient in (A.30)
 before imposing $e=0$. Extracting the coefficient at $(8,5,4,1)$
-and taking the remainder in $A$ defines the linear form $\ell$ by
+and reducing in $A$ gives the linear form $\ell$ defined by
 \[
  \operatorname{rem}_{A}\!\left(\frac{R_4}{-8(q-1)},e\right)
  = L\,\ell(AD,D^2,1),\qquad
  \ell(X,Y,Z)=rX+sY+cZ.
 \]
-The first division is exact in the polynomial ring with $h$
-indeterminate, and $e$ is monic in $A$. After substituting $h$ and
-$\alpha$ from (5.8) at $m=2$, the coefficients
+Division by $-8(q-1)$ is exact in the polynomial ring with $h$
+indeterminate, and $e$ is monic in $A$ by construction. Substitute
+$h=a_1(q^2)-1$ from (A.1) and $\alpha$ from (A.7) at $m=2$.
+The coefficients
 $r,s,c$ have denominators dividing $(qt-1)^3(q^3t^2-1)$.
-Use $U,V$ from Proposition~5.2 and $\mathcal F$ from (5.18) at $m=2$.
+Use $U,V$ from parts (a) and (c) of Proposition~A.2
+and $\mathcal F$ from (A.17) at $m=2$.
 Put $B_0=qt^2-1$ and
 $\mathcal D=2(q-1)^2(qt-1)^4(qt+1)^2(q^3t^2-1)^3$.
 The following identities in $\QQ(q,t)$ define the two obstruction polynomials
@@ -229,19 +226,22 @@ and give $H_0,\mathcal N\in\ZZ[q,t]$ by exact cancellation.
    \ell\bigl(3V(U+(h+2)V),3V^2,U-V^2\bigr).
  \end{aligned}
 \]
-On the cubic branch, the two left-hand prefactors are units.
+The argument of $\ell$ follows from (A.23) and $A=hD-r_1$.
+On the cubic branch $q(q+1)(q-t)(t-1)B_0\ne0$, so both
+left-hand prefactors are units.
 The right-hand sides restrict by regularity of $U$, $\mathcal F$ and $\ell$,
 including on $q^5t^3=1$ or $qt=-1$.
-The reduction $\rho$ from (A.10) preserves the total degrees $(17,32)$
-and gives $\gcd(\rho H_0,\rho\mathcal N)=1$, as in (A.16).
+The reduction $\rho$ from (A.25) preserves the total degrees $(17,32)$
+and gives $\gcd(\rho H_0,\rho\mathcal N)=1$, as in (A.31).
 
-\par\smallskip\noindent\texttt{check\_height.py}.
-With $q,t,Z$ independent, let $H$ be the monic numerator of
-$\mathcal F$ in lowest terms (lexicographic order $q,t,Z$).
+\checker{check_height}
+For independent $q,t,Z$ write $\mathcal F$ from (A.17)
+in lowest terms. Let $H$ be its monic numerator in lexicographic
+order $q,t,Z$.
 The denominator of $\mathcal F$, up to a scalar, is
 $(q-1)^5(q+1)^2(q-tZ)^5(q+tZ)^2(q-t^2Z^2)^3(q-t^3Z^3)$.
 Each factor remains a nonzero polynomial after $Z=q^m$.
-With $B(q,t,Z)$ as in (A.17), write
+With $B(q,t,Z)$ as in (A.32), write
 \[
  \begin{gathered}
  B=(t-q^2)(t-q^3)(qt-1)(q^2t-1)(Zt^2-q^2)(Zt^2-q^3),\\
@@ -250,29 +250,36 @@ With $B(q,t,Z)$ as in (A.17), write
 \]
 The $t$-degrees of $B,H$ are $8,16$ both before and after $q=2$.
 Exact arithmetic gives $\deg R=120$ and $\operatorname{ord}_{Z=0}R=40$.
-The integer $R(16)$ is nonzero, and the primitive part of $Z^{-40}R(64Z)$
-reduces to $1$ in $\mathbb F_2[Z]$. For $m\ge6$ its value at the integer
-$Z=2^{m-6}$ is odd. Thus $R(2^m)=0$ with $m\ge3$ forces $m=3$ or $5$.
-The two monic gcds over $\mathbb Q(q)[t]$ in (A.18) are
+The script removes the content of $R$, divides by $Z^{40}$ and replaces
+$Z$ by $64Z$. Taking the primitive part removes the constant factor
+$64^{40}$ that distinguishes the two orders of scaling and division.
+Thus the tests give $R(16)\ne0$ and
+$\operatorname{pp}_Z(Z^{-40}R(64Z))\equiv1\pmod2$.
+For $m\ge6$ this primitive part is odd at
+$Z=2^{m-6}$. Thus $R(2^m)=0$ with $m\ge3$ forces $m=3$ or $5$.
+The two monic gcds over $\mathbb Q(q)[t]$ in (A.33) are
 \[
  \gcd\bigl(B(q,t,q^m),H(q,t,q^m)\bigr)
  =\begin{cases}(t-1)(t-q^{-1}),&m=3,\\ t-q^{-2},&m=5.\end{cases}
 \]
 
-For the checks in (A.12) and (A.16), put $\rho F=F(w,1-w)\bmod 11$.
+\par\smallskip\noindent\textbf{Reduction modulo 11.}
+For (A.27) and (A.31), put $\rho F=F(w,1-w)\bmod 11$.
 The coefficient lists below are in ascending powers of $w$.
 The last column is the total degree of the input in $q,t$.
 \[
-\begin{array}{c|l|c}
- F & \multicolumn{1}{c|}{\rho F\ \text{(digits }0,\ldots,9,\mathtt{A}=10\text{)}} & \deg F \\ \hline
+\begin{array}{clc}
+ \toprule
+ F & \multicolumn{1}{c|}{\rho F\ \text{(digits }0,\ldots,9,\mathtt{A}=10\text{)}} & \deg F \\ \midrule
  Y_0 & \mathtt{8649403317665083352163604A30534172899} &36\\
  Y_1 & \mathtt{369A9468216818964016318A660072565A5988} &37\\
  H_0 & \mathtt{8989A38171A411953A} &17\\
- \mathcal N & \mathtt{0000617339783664794519000040A4858} &32
+ \mathcal N & \mathtt{0000617339783664794519000040A4858} &32\\
+ \bottomrule
 \end{array}
 \]
 Each coefficient list retains the full total degree. In the ordinary
 Euclidean algorithm with the higher-degree polynomial first, the last
 nonzero remainders for the two pairs are $1$ and $8$ in $\mathbb F_{11}$.
-Thus both pairs satisfy (A.10).
+Thus both pairs satisfy (A.25).
 \end{document}
