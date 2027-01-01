@@ -1,0 +1,35 @@
+SymPy 1.14.0 | exact arithmetic
+[intro]
+    Both orientations at q*t^3=1, N=3. All sharpness rows at N=2,3,4. [s_33211] = -36/11 at N=5
+PASS intro
+[branching]
+    R0..R3 via Pieri, alpha, delta, H, E, the determinant and its six factors
+PASS branching
+[identities]
+    (4.2), (A.2), even products, W=0 and W!=0 parameter identities
+PASS identities
+[four]
+    Constant terms for N=4,5; the four contributions to H[111] and the formula for J
+PASS four
+[quadratic]
+    H[111], H[1111], H[1221] reconstructed; degrees in U = 2, 6, 6
+    gcd = q^10 (q-tau)^7 (tau-1) (tau+1)^9 (q*tau^2-1)^14 (q*tau^3-1)^2
+    1221 removes the extra cofactor of bidegree (15,21) from Res(111,1111)
+    Monic gcds at tau=1 and q=tau^(-3), the discarded root and both orientations verified
+PASS quadratic
+[m2]
+    m=2, gcd = q^3 (q*t^2-1)
+PASS m2
+[higher]
+    S(q,Z) has 9189 terms and bidegree (216,92)
+    deg_Z S(2,Z)=92; 90 positive coefficients; rational roots >=8 are 8 and 32
+    m=3, monic gcd over QQ(q)[t] = t - q^(-1)
+    m=5, monic gcd over QQ(q)[t] = t - q^(-2)
+PASS higher
+[samples]
+    N=3, m=1..5: box branching vs. independent monomial eigenvectors at q=2,t=5
+    Odd component at q=3, m=3,5,...,25: cancellation, triangular minor and E^(-1)
+    Three nonzero coefficient sums by direct truncated multiplication
+    Wheel at t=2, N=2..6: both kernels, eigenvalues, endpoints and Pfaffians
+PASS samples
+PASS 8/8 groups
